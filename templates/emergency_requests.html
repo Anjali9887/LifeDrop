@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeDrop | Donate Blood, Save Lives</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            defer></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="header">
+    <div class="nav-container">
+
+        <a href="#home" class="logo">❤️ LifeDrop</a>
+
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#register">Register</a>
+            <a href="#login">Login</a>
+            <a href="#search">Find Donors</a>
+            <a href="#emergency">Emergency</a>
+            <a href="#requests">Requests</a>
+            <a href="#map-section">Nearby Map</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HOME -->
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <p class="small-heading">
+                COMMUNITY BLOOD DONOR NETWORK
+            </p>
+
+            <h1>
+                Donate Blood.<br>
+                <span>Save Lives.</span>
+            </h1>
+
+            <p>
+                A single donation can make a big difference.
+                Connect with blood donors and help save lives
+                through our LifeDrop community.
+            </p>
+
+            <a href="#register" class="main-button">
+                Become a Donor
+            </a>
+
+            <a href="#search" class="outline-button">
+                Find Donors
+            </a>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="plus-icon">+</div>
+
+            <h2>Every Drop Counts!</h2>
+
+            <p>Donate Blood, Share Hope.</p>
+
+            <div class="hero-stat">
+                <span>❤️</span>
+                <span>Be a Lifesaver</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMATION CARDS -->
+<section class="info-section">
+
+    <div class="info-card">
+        <div class="info-icon">❤️</div>
+        <h3>Donate Blood</h3>
+        <p>Register as a donor and help people in need.</p>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">🔍</div>
+        <h3>Find Donors</h3>
+        <p>Search available donors by blood group and city.</p>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">🏥</div>
+        <h3>Nearby Hospitals</h3>
+        <p>Find nearby hospitals and blood banks on the map.</p>
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION -->
+<section id="register" class="section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">JOIN OUR COMMUNITY</p>
+
+        <h2>Become a Blood Donor</h2>
+
+        <p>
+            Register your details and become part of LifeDrop.
+        </p>
+
+    </div>
+
+    <form id="donorForm" class="form-card">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="Enter your full name"
+                       pattern="[A-Za-z ]+"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age *</label>
+
+                <input type="number"
+                       id="age"
+                       placeholder="Enter age"
+                       min="18"
+                       max="65"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="aadhaar">Aadhaar Number *</label>
+
+                <input type="text"
+                       id="aadhaar"
+                       placeholder="12-digit test number"
+                       inputmode="numeric"
+                       pattern="[0-9]{12}"
+                       maxlength="12"
+                       required>
+
+                <small>Use dummy data only. Do not enter real Aadhaar details.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+
+                <input type="tel"
+                       id="phone"
+                       placeholder="10-digit phone number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Create password"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="blood_group">Blood Group *</label>
+
+                <select id="blood_group" required>
+                    <option value="">Select Blood Group</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">City / Location *</label>
+
+                <input type="text"
+                       id="location"
+                       placeholder="Enter your city"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastDonation">Last Donation Date</label>
+
+                <input type="date"
+                       id="lastDonation">
+
+                <small>Leave blank if you have never donated.</small>
+            </div>
+
+        </div>
+
+        <button type="submit" class="main-button full-button">
+            Register as Donor
+        </button>
+
+        <p id="donorMessage" class="message"
+           aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+<!-- LOGIN -->
+<section id="login" class="section light-section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">WELCOME BACK</p>
+
+        <h2>Donor Login</h2>
+
+        <p>Login to access your LifeDrop account.</p>
+
+    </div>
+
+    <form id="loginForm" class="login-card">
+
+        <div class="form-group">
+
+            <label for="loginPhone">Phone Number</label>
+
+            <input type="tel"
+                   id="loginPhone"
+                   placeholder="Enter phone number"
+                   pattern="[0-9]{10}"
+                   maxlength="10"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="loginPassword">Password</label>
+
+            <input type="password"
+                   id="loginPassword"
+                   placeholder="Enter password"
+                   required>
+
+        </div>
+
+        <button type="submit" class="main-button full-button">
+            Login
+        </button>
+
+        <p id="loginMessage" class="message"
+           aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+<!-- DONOR DASHBOARD -->
+<section id="account" class="section" hidden>
+
+    <div class="section-heading">
+
+        <p class="small-heading">MY ACCOUNT</p>
+
+        <h2>Donation History</h2>
+
+    </div>
+
+    <div class="account-card">
+
+        <div>
+
+            <h3>
+                Welcome, <span id="accountName">Donor</span>
+            </h3>
+
+            <p>
+                Blood Group:
+                <strong id="accountBlood">-</strong>
+            </p>
+
+            <p>
+                Age:
+                <span id="accountAge">-</span>
+            </p>
+
+            <p>
+                Location:
+                <span id="accountLocation">-</span>
+            </p>
+
+            <p>
+                Last Donation:
+                <span id="accountLastDonation">Not recorded</span>
+            </p>
+
+            <p>
+                Next Eligible Date:
+                <span id="nextEligibleDate">-</span>
+            </p>
+
+            <p id="eligibilityStatus" class="eligibility-status"></p>
+
+        </div>
+
+        <form id="donationDateForm">
+
+            <h3>Update Donation History</h3>
+
+            <label for="updateDonationDate">
+                Last Donation Date
+            </label>
+
+            <input type="date"
+                   id="updateDonationDate"
+                   required>
+
+            <button type="submit"
+                    class="main-button full-button">
+                Update Date
+            </button>
+
+            <p id="donationMessage" class="message"></p>
+
+        </form>
+
+        <button type="button"
+                id="logoutButton"
+                class="logout-button">
+            Logout
+        </button>
+
+    </div>
+
+    <p class="eligibility-note">
+        The 90-day interval is a project filter, not medical clearance.
+        Confirm actual eligibility with an authorised blood bank.
+    </p>
+
+</section>
+
+
+<!-- FIND DONORS -->
+<section id="search" class="section light-section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">CONNECT WITH DONORS</p>
+
+        <h2>Find Blood Donors</h2>
+
+        <p>
+            Search for donors by blood group and location.
+        </p>
+
+    </div>
+
+    <div id="loginRequired" class="notice">
+        Please login before searching for donors.
+    </div>
+
+    <div id="donorSearchArea" hidden>
+
+        <div class="search-card">
+
+            <select id="searchBlood">
+
+                <option value="">All Blood Groups</option>
+
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+
+            </select>
+
+            <input type="text"
+                   id="searchLocation"
+                   placeholder="Enter city or location">
+
+            <button type="button"
+                    id="searchButton"
+                    class="main-button">
+                Search Donors
+            </button>
+
+        </div>
+
+        <p class="eligibility-note">
+            Only donors who have completed the 90-day project interval
+            will appear in the search results.
+        </p>
+
+        <div id="donorResults" class="results"></div>
+
+    </div>
+
+</section>
+
+
+<!-- EMERGENCY -->
+<section id="emergency" class="section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">URGENT SUPPORT</p>
+
+        <h2>Emergency Blood Request</h2>
+
+        <p>Submit an emergency request with hospital details.</p>
+
+    </div>
+
+    <form id="requestForm" class="form-card">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="patient">Patient Name *</label>
+
+                <input type="text"
+                       id="patient"
+                       placeholder="Patient name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="requestBlood">Required Blood Group *</label>
+
+                <select id="requestBlood" required>
+
+                    <option value="">Select Blood Group</option>
+
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hospital">Hospital Name *</label>
+
+                <input type="text"
+                       id="hospital"
+                       placeholder="Hospital name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="requestLocation">Hospital Location *</label>
+
+                <input type="text"
+                       id="requestLocation"
+                       placeholder="Hospital city"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number *</label>
+
+                <input type="tel"
+                       id="contact"
+                       placeholder="10-digit contact number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="units">Units Required *</label>
+
+                <input type="number"
+                       id="units"
+                       min="1"
+                       max="20"
+                       value="1"
+                       required>
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="main-button full-button">
+            Submit Emergency Request
+        </button>
+
+        <button type="button"
+                id="sosButton"
+                class="sos-button full-button">
+            🚨 Send SOS Alert
+        </button>
+
+        <p id="requestMessage" class="message"
+           aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+<!-- VIEW EMERGENCY -->
+<section id="requests" class="section light-section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">EMERGENCY SUPPORT</p>
+
+        <h2>View Emergency Requests</h2>
+
+    </div>
+
+    <div class="center">
+
+        <button type="button"
+                id="loadRequestsButton"
+                class="main-button">
+            View Requests
+        </button>
+
+    </div>
+
+    <div id="requestResults" class="results"></div>
+
+</section>
+
+
+<!-- MAP -->
+<section id="map-section" class="section">
+
+    <div class="section-heading">
+
+        <p class="small-heading">FIND NEARBY HELP</p>
+
+        <h2>Nearby Blood Banks & Hospitals</h2>
+
+        <p>
+            Find nearby hospitals and blood banks using the interactive map.
+        </p>
+
+    </div>
+
+    <div class="map-search">
+
+        <input type="text"
+               id="mapLocation"
+               placeholder="Enter city or location">
+
+        <button type="button"
+                id="mapSearchButton"
+                class="main-button">
+            Search Location
+        </button>
+
+        <button type="button"
+                id="myLocationButton"
+                class="main-button">
+            My Location
+        </button>
+
+        <button type="button"
+                id="bloodBankButton"
+                class="main-button">
+            Blood Banks
+        </button>
+
+        <button type="button"
+                id="hospitalButton"
+                class="main-button">
+            Hospitals
+        </button>
+
+    </div>
+
+    <div class="map-layout">
+
+        <aside class="map-sidebar">
+
+            <h3>Nearby Places</h3>
+
+            <div class="map-legend">
+
+                <p><span class="red-dot"></span> Blood Banks</p>
+
+                <p><span class="blue-dot"></span> Hospitals</p>
+
+            </div>
+
+            <div id="mapResults">
+                <p>Search a location to see nearby places.</p>
+            </div>
+
+        </aside>
+
+        <div id="map"></div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <h2>❤️ LifeDrop</h2>
+
+    <p>Donate Blood, Save Lives.</p>
+
+    <p>© 2026 LifeDrop | Blood Donor Management System</p>
+
+    <p class="footer-note">
+        This is a student project. Actual blood donation eligibility
+        and arrangements must be confirmed by an authorised blood bank.
+    </p>
+
+</footer>
+
+</body>
+</html>

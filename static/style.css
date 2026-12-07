@@ -1,0 +1,838 @@
+/* ================================
+   LIFEDROP - RED & WHITE THEME
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #e63946;
+    --dark-red: #b91c2c;
+    --light-red: #fff0f1;
+    --white: #ffffff;
+    --text: #333333;
+    --gray: #777777;
+    --border: #eeeeee;
+    --shadow: 0 5px 22px rgba(0, 0, 0, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ================================
+   HEADER & NAVIGATION
+================================ */
+
+.header {
+    background: var(--white);
+    padding: 16px 6%;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--red);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--red);
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero {
+    background: linear-gradient(120deg, #fff0f1, #ffffff);
+    padding: 85px 8%;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.small-heading {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.hero-text h1 span {
+    color: var(--red);
+}
+
+.hero-text > p:not(.small-heading) {
+    color: var(--gray);
+    font-size: 17px;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.hero-card {
+    background: var(--white);
+    padding: 45px 30px;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    border-bottom: 5px solid var(--red);
+}
+
+.plus-icon {
+    width: 100px;
+    height: 100px;
+    margin: auto auto 20px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 75px;
+    line-height: 95px;
+    font-weight: bold;
+}
+
+.hero-card h2 {
+    color: var(--dark-red);
+    margin-bottom: 8px;
+}
+
+.hero-card p {
+    color: var(--gray);
+}
+
+.hero-stat {
+    background: var(--light-red);
+    padding: 12px;
+    margin-top: 25px;
+    border-radius: 12px;
+    color: var(--dark-red);
+    font-weight: bold;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.main-button,
+.outline-button,
+.logout-button,
+.sos-button {
+    display: inline-block;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.main-button {
+    background: var(--red);
+    color: var(--white);
+}
+
+.main-button:hover {
+    background: var(--dark-red);
+    transform: translateY(-2px);
+}
+
+.outline-button {
+    border: 2px solid var(--red);
+    color: var(--red);
+    margin-left: 10px;
+}
+
+.outline-button:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.sos-button {
+    background: #8f101d;
+    color: var(--white);
+}
+
+.sos-button:hover {
+    background: #650914;
+}
+
+.logout-button {
+    background: #444;
+    color: var(--white);
+    margin-top: 20px;
+}
+
+.logout-button:hover {
+    background: #222;
+}
+
+/* ================================
+   INFORMATION CARDS
+================================ */
+
+.info-section {
+    padding: 55px 8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    background: var(--white);
+}
+
+.info-card {
+    text-align: center;
+    padding: 30px 22px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+}
+
+.info-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    color: var(--dark-red);
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: var(--gray);
+}
+
+/* ================================
+   COMMON SECTIONS
+================================ */
+
+.section {
+    padding: 75px 8%;
+}
+
+.light-section {
+    background: #fff7f7;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.section-heading > p:not(.small-heading) {
+    color: var(--gray);
+}
+
+/* ================================
+   REGISTRATION FORM
+================================ */
+
+.form-card,
+.login-card {
+    max-width: 850px;
+    margin: auto;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label,
+.account-card label {
+    font-weight: bold;
+    color: #444;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.account-card input,
+.search-card input,
+.search-card select,
+.map-search input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+    color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.account-card input:focus,
+.search-card input:focus,
+.search-card select:focus,
+.map-search input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.form-group small {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* ================================
+   LOGIN
+================================ */
+
+.login-card {
+    max-width: 480px;
+}
+
+.login-card .form-group {
+    margin-bottom: 20px;
+}
+
+/* ================================
+   ACCOUNT DASHBOARD
+================================ */
+
+.account-card {
+    max-width: 850px;
+    margin: auto;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.account-card h3 {
+    color: var(--dark-red);
+    margin-bottom: 15px;
+}
+
+.account-card p {
+    margin: 10px 0;
+    color: var(--gray);
+}
+
+.account-card form {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.account-card form input {
+    margin-top: 10px;
+}
+
+.eligibility-status {
+    background: var(--light-red);
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--dark-red) !important;
+    font-weight: bold;
+}
+
+.eligibility-note {
+    max-width: 850px;
+    margin: 18px auto;
+    padding: 14px;
+    background: #fff7e6;
+    border-left: 4px solid #e5a000;
+    border-radius: 6px;
+    color: #765b20;
+    font-size: 13px;
+}
+
+/* ================================
+   FIND DONORS
+================================ */
+
+.notice {
+    max-width: 750px;
+    margin: auto;
+    padding: 20px;
+    background: var(--light-red);
+    border: 1px solid #ffd2d6;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--dark-red);
+    font-weight: bold;
+}
+
+.search-card {
+    max-width: 950px;
+    margin: auto;
+    padding: 25px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+}
+
+.results {
+    max-width: 950px;
+    margin: 25px auto 0;
+}
+
+.donor-card,
+.request-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--red);
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.donor-card h3,
+.request-card h3 {
+    color: var(--dark-red);
+    margin-bottom: 8px;
+}
+
+.donor-card p,
+.request-card p {
+    color: var(--gray);
+    margin: 5px 0;
+}
+
+.eligibility-note + .results {
+    margin-top: 20px;
+}
+
+/* ================================
+   EMERGENCY REQUESTS
+================================ */
+
+.request-card {
+    border-left-color: #d93025;
+}
+
+.sos-request {
+    border: 2px solid var(--red);
+    background: #fff1f1;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--dark-red);
+}
+
+.center {
+    text-align: center;
+}
+
+/* =====================================
+   LIFEDROP - ATTRACTIVE MAP DESIGN
+===================================== */
+
+#map-section {
+    padding: 45px 20px;
+    background: #fff5f5;
+}
+
+#map-section .section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#map-section .section-heading h2 {
+    color: #b71c1c;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+#map-section .section-heading p {
+    color: #666;
+}
+
+/* MAP SEARCH */
+
+.map-search {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    padding: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.map-search input {
+    flex: 1 1 220px;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.map-search input:focus {
+    border-color: #e63946;
+}
+
+.map-search button {
+    padding: 12px 18px;
+    background: #c62828;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.map-search button:hover {
+    background: #8e0000;
+    transform: translateY(-2px);
+}
+
+/* MAP LAYOUT */
+
+.map-layout {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR */
+
+.map-sidebar {
+    padding: 20px;
+    background: #fffafa;
+    border-radius: 12px;
+    overflow-y: auto;
+    max-height: 550px;
+}
+
+.map-sidebar h3 {
+    color: #b71c1c;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ffcccc;
+    padding-bottom: 10px;
+}
+
+/* LEGEND */
+
+.map-legend {
+    margin-bottom: 20px;
+    padding: 14px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #ffe0e0;
+}
+
+.map-legend p {
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+.red-dot,
+.blue-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.red-dot {
+    background: #e63946;
+}
+
+.blue-dot {
+    background: #4285f4;
+}
+
+/* MAP RESULT CARDS */
+
+#mapResults .request-card {
+    padding: 14px;
+    margin-bottom: 12px;
+    background: white;
+    border: 1px solid #ffe0e0;
+    border-left: 4px solid #e63946;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+#mapResults .request-card:hover {
+    background: #fff0f0;
+    transform: translateX(4px);
+}
+
+#mapResults .request-card h3 {
+    color: #b71c1c;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+#mapResults .request-card p {
+    color: #555;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* LEAFLET MAP */
+
+#map {
+    width: 100%;
+    height: 550px;
+    min-height: 400px;
+    border-radius: 12px;
+    border: 2px solid #ffe0e0;
+    z-index: 1;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .map-sidebar {
+        max-height: 300px;
+    }
+
+    #map {
+        height: 450px;
+    }
+}
+
+@media (max-width: 500px) {
+    #map-section {
+        padding: 30px 10px;
+    }
+
+    #map-section .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .map-search {
+        padding: 12px;
+    }
+
+    .map-search button {
+        flex: 1 1 100%;
+    }
+
+    #map {
+        height: 350px;
+        min-height: 300px;
+    }
+}
+/* =====================================
+   LIFEDROP FOOTER
+===================================== */
+
+.lifedrop-footer {
+    background: #8e0000;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 40px;
+}
+
+.lifedrop-footer h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.lifedrop-footer p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.lifedrop-footer .copyright {
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .footer-links a {
+        display: inline-block;
+        margin: 8px;
+    }
+}
+
+/* =====================================
+   ADMIN LOGIN - RED AND WHITE THEME
+===================================== */
+
+#admin {
+    background: #ffffff;
+    padding: 50px 20px;
+}
+
+#admin h2 {
+    color: #c62828;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#admin .form-container {
+    max-width: 400px;
+    margin: auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 2px solid #c62828;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#adminLoginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#adminLoginForm label {
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+#adminLoginForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c62828;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+#adminLoginForm button {
+    background: #c62828;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#adminLoginForm button:hover {
+    background: #8e0000;
+}
+
+#adminLoginMessage {
+    text-align: center;
+}
