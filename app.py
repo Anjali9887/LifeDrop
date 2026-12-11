@@ -811,12 +811,17 @@ def delete_emergency_request(request_id):
 
 
 # =====================================
+# DATABASE INITIALIZATION
+# =====================================
+
+create_tables()
+
+
+# =====================================
 # RUN APPLICATION
 # =====================================
 
 if __name__ == "__main__":
-
-    create_tables()
 
     app.run(
         debug=True,
