@@ -411,21 +411,71 @@ if (requestForm) {
 // SOS BUTTON
 // =====================================
 
-const sosButton = document.getElementById("sosButton");
+
+       const sosButton = document.getElementById("sosButton");
 
 if (sosButton) {
-    sosButton.addEventListener("click", function () {
-        document.getElementById("requestForm")?.scrollIntoView({
-            behavior: "smooth"
-        });
+    sosButton.addEventListener("click", async function (event) {
 
-        showMessage(
-            "requestMessage",
-            "Please complete the emergency request form and submit it."
-        );
+        event.preventDefault();
+
+        const patient = document.getElementById("patient")?.value.trim();
+        const bloodGroup = document.getElementById("requestBlood")?.value;
+        const hospital = document.getElementById("hospital")?.value.trim();
+        const location = document.getElementById("requestLocation")?.value.trim();
+        const contact = document.getElementById("contact")?.value.trim();
+        const units = Number(document.getElementById("units")?.value);
+
+        if (!patient || !bloodGroup || !hospital ||
+            !location || !contact || !units) {
+            showMessage("requestMessage",
+                "Please complete all emergency details before sending SOS.");
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(contact)) {
+            showMessage("requestMessage",
+                "Please enter a valid 10-digit contact number.");
+            return;
+        }
+
+        const requestData = {
+            patient: patient,
+            blood_group: bloodGroup,
+            hospital: hospital,
+            location: location,
+            contact: contact,
+            units: units,
+            is_sos: true
+        };
+
+        sosButton.disabled = true;
+
+        try {
+            const result = await apiRequest("/emergency-request", {
+                method: "POST",
+                body: JSON.stringify(requestData)
+            });
+
+            showMessage("requestMessage", result.message, true);
+
+            const message =
+                "SOS EMERGENCY ALERT!\n" +
+                "Patient: " + patient + "\n" +
+                "Blood Group: " + bloodGroup + "\n" +
+                "Hospital: " + hospital + "\n" +
+                "Location: " + location + "\n" +
+                "Contact: " + contact + "\n" +
+                "Units Required: " + units;
+
+            window.location.href = "sms:?body=" + encodeURIComponent(message);
+
+        } catch (error) {
+            showMessage("requestMessage", error.message);
+            sosButton.disabled = false;
+        }
     });
 }
-
 
 // =====================================
 // VIEW EMERGENCY REQUESTS
@@ -510,15 +560,26 @@ document.getElementById("loadRequestsButton").addEventListener("click", async fu
 
             });
 
-            card.append(
-                heading,
-                blood,
-                hospital,
-                location,
-                units,
-                contactLabel,
-                deleteButton
-            );
+            // SHOW RED SOS LABEL FOR URGENT REQUESTS
+if (request.is_sos) {
+    card.classList.add("sos-request-card");
+
+    const sosLabel = document.createElement("span");
+    sosLabel.className = "sos-alert-label";
+    sosLabel.textContent = "🚨 SOS ALERT";
+
+    card.append(sosLabel);
+}
+
+card.append(
+    heading,
+    blood,
+    hospital,
+    location,
+    units,
+    contactLabel,
+    deleteButton
+);
 
             results.appendChild(card);
 

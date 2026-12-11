@@ -26,7 +26,6 @@ def get_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-
 def create_tables():
 
     conn = get_connection()
@@ -56,6 +55,7 @@ def create_tables():
             contact TEXT NOT NULL DEFAULT '',
             units INTEGER NOT NULL,
             status TEXT NOT NULL DEFAULT 'Pending',
+            is_sos INTEGER NOT NULL DEFAULT 0,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     """)
@@ -73,10 +73,16 @@ def create_tables():
             ADD COLUMN contact TEXT NOT NULL DEFAULT ''
         """)
 
-    if "status" not in columns:
+    if "status" not in columns:    
         cursor.execute("""
             ALTER TABLE emergency_requests
             ADD COLUMN status TEXT NOT NULL DEFAULT 'Pending'
+        """)
+
+    if "is_sos" not in columns:
+        cursor.execute("""
+            ALTER TABLE emergency_requests
+            ADD COLUMN is_sos INTEGER NOT NULL DEFAULT 0
         """)
 
     conn.commit()
@@ -168,6 +174,12 @@ def admin_logged_in():
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+# VIEW EMERGENCY REQUESTS PAGE
+@app.route("/emergency-requests-page")
+def emergency_requests_page():
+    return render_template("emergency_requests.html")
 
 
 # =====================================
@@ -653,6 +665,9 @@ def emergency_request():
     hospital = str(data.get("hospital", "")).strip()
     location = str(data.get("location", "")).strip()
     contact = str(data.get("contact", "")).strip()
+    is_sos = 1 if data.get("is_sos") is True else 0
+
+    is_sos = 1 if data.get("is_sos") is True else 0
 
     try:
         units = int(data.get("units", 0))
@@ -686,15 +701,16 @@ def emergency_request():
     try:
         conn.execute("""
             INSERT INTO emergency_requests
-            (patient, blood_group, hospital, location, contact, units)
-            VALUES (?, ?, ?, ?, ?, ?)
+            (patient, blood_group, hospital, location, contact, units, is_sos)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
             patient,
             blood_group,
             hospital,
             location,
             contact,
-            units
+            units,
+            is_sos
         ))
 
         conn.commit()
@@ -707,6 +723,7 @@ def emergency_request():
     }), 201
 
 
+
 # =====================================
 # VIEW EMERGENCY REQUESTS
 # =====================================
@@ -717,8 +734,8 @@ def get_emergency_requests():
     conn = get_connection()
 
     requests_list = conn.execute("""
-        SELECT id, patient, blood_group, hospital,
-               location, contact, units, created_at
+        SELECT id, patient, blood_group, hospital, 
+               location, contact, units, is_sos, created_at
         FROM emergency_requests
         ORDER BY id DESC
     """).fetchall()
@@ -737,13 +754,14 @@ def get_emergency_requests():
             "contact": item["contact"],
             "units": item["units"],
             "volume_ml": item["units"] * 350,
+            "is_sos": bool(item["is_sos"]),
             "created_at": item["created_at"]
         })
 
     return jsonify({
         "requests": request_list
     })
-
+    
 
 # =====================================
 # DELETE EMERGENCY REQUEST
